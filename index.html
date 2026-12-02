@@ -780,7 +780,7 @@
   document.addEventListener("click",function(ev){
     var a=ev.target.closest&&ev.target.closest("a[href*=\"wa.me\"]");if(!a)return;
     var t="";try{t=decodeURIComponent((a.href.split("text=")[1]||""));}catch(e){}
-    var m=t.match(/ceremonia de (.+?) del (d+ de w+)/);
+    var m=t.match(/ceremonia de (.+?) del (d+ de S+)/);
     manda({tipo:"clic",detalle:(m?m[1]+" "+m[2]:"general")+" · "+(a.textContent||"").trim().slice(0,30)});
   },true);
 })();
