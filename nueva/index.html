@@ -509,9 +509,9 @@
   </section>
 
   <section id="calendario" class="section">
-    <h2>Calendario de Ceremonias 2026</h2>
+    <h2>Calendario de Ceremonias 2026–2027</h2>
     <div class="pluma-div"></div>
-    <p>☀️ Querida Tribu, con la bendición del Gran Espíritu les damos a conocer nuestras Ceremonias en curso del Año 2026 🙌🏻</p>
+    <p>☀️ Querida Tribu, con la bendición del Gran Espíritu les damos a conocer nuestras Ceremonias en curso de diciembre 2026 a marzo 2027 🙌🏻</p>
     <!-- Para actualizar: cambia "estado" a ok, pocos o agotada -->
     <div class="cal" id="cal"></div>
   </section>
@@ -685,15 +685,18 @@
   // ===== Calendario: edita solo esta lista =====
   // estado: "ok" (disponible), "pocos" (pocos lugares), "agotada"
   const CEREMONIAS = [
-    { fecha: "2026-10-17", lugar: "León, Gto.", estado: "agotada" },
-    { fecha: "2026-10-24", lugar: "Celaya", estado: "agotada" },
-    { fecha: "2026-10-31", lugar: "Tepotzotlán", estado: "agotada" },
-    { fecha: "2026-11-07", lugar: "Nido (Epitacio Huerta, Mich.)", nota: "Fogata, campamento y desayuno", estado: "agotada" },
-    { fecha: "2026-11-14", lugar: "Pachuca, Hidalgo", estado: "agotada" },
-    { fecha: "2026-11-21", lugar: "Morelia", estado: "pocos" },
-    { fecha: "2026-12-05", lugar: "Salamanca", estado: "ok", cartel: "../img/carteles/salamanca-5-dic.jpg" },
-    { fecha: "2026-12-12", lugar: "Teotihuacán", estado: "ok", cartel: "../img/carteles/teotihuacan-12-dic.jpg" },
-    { fecha: "2026-12-21", lugar: "Querétaro", nota: "Lunes · Ceremonia de Solsticio 🙌🏻", estado: "ok", cartel: "../img/carteles/queretaro-21-dic.jpg" }
+    { fecha: "2026-12-21", lugar: "Querétaro", nota: "Lunes · Ceremonia de Solsticio 🙌🏻", estado: "pocos", cartel: "../img/carteles/queretaro-21-dic.jpg" },
+    { fecha: "2027-01-09", lugar: "Salamanca", estado: "ok" },
+    { fecha: "2027-01-16", lugar: "Pachuca, Hidalgo", estado: "ok" },
+    { fecha: "2027-01-23", lugar: "Morelia", estado: "ok" },
+    { fecha: "2027-01-30", lugar: "Querétaro", estado: "ok" },
+    { fecha: "2027-02-06", lugar: "Celaya", estado: "ok" },
+    { fecha: "2027-02-13", lugar: "Mineral del Chico", estado: "ok" },
+    { fecha: "2027-02-20", lugar: "León, Gto.", estado: "ok" },
+    { fecha: "2027-02-27", lugar: "Guanajuato Capital", estado: "ok" },
+    { fecha: "2027-03-06", lugar: "Maravatío", estado: "ok" },
+    { fecha: "2027-03-13", lugar: "Teotihuacán", estado: "ok" },
+    { fecha: "2027-03-27", lugar: "Tepotzotlán", estado: "ok" }
   ];
   const WA = "5214463979802";
   const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
