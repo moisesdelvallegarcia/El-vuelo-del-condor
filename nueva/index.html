@@ -434,10 +434,10 @@
   <ul>
     <li><a href="#sobre-nosotros">Nosotros</a></li>
     <li><a href="#cosmovision">Cosmovisión</a></li>
-    <li><a href="#calendario">Calendario</a></li>
     <li><a href="#preparacion-previa">Preparación</a></li>
     <li><a href="#indicaciones-ceremonia">El día</a></li>
     <li><a href="#pago-reserva">Aportación</a></li>
+    <li><a href="#calendario">Calendario</a></li>
     <li><a href="#nuestra-musica">Música</a></li>
     <li><a href="#testimonios">Testimonios</a></li>
     <li><a href="#preguntas">Preguntas</a></li>
@@ -507,14 +507,6 @@
       <p>Compartiendo Medicinas Ancestrales desde la Amada Presencia Yo Soy.</p>
     </div>
     <button class="toggle-more">Ver más</button>
-  </section>
-
-  <section id="calendario" class="section">
-    <h2>Calendario de Ceremonias 2026–2027</h2>
-    <div class="pluma-div"></div>
-    <p>☀️ Querida Tribu, con la bendición del Gran Espíritu les damos a conocer nuestras Ceremonias en curso de diciembre 2026 a marzo 2027 🙌🏻</p>
-    <!-- Para actualizar: cambia "estado" a ok, pocos o agotada -->
-    <div class="cal" id="cal"></div>
   </section>
 
   <section id="preparacion-previa" class="section collapsible">
@@ -593,6 +585,14 @@
       <p>Gracias, saludos y bendiciones.</p>
     </div>
     <button class="toggle-more">Ver más</button>
+  </section>
+
+  <section id="calendario" class="section">
+    <h2>Calendario de Ceremonias 2026–2027</h2>
+    <div class="pluma-div"></div>
+    <p>☀️ Querida Tribu, con la bendición del Gran Espíritu les damos a conocer nuestras Ceremonias en curso de diciembre 2026 a marzo 2027 🙌🏻</p>
+    <!-- Para actualizar: cambia "estado" a ok, pocos o agotada -->
+    <div class="cal" id="cal"></div>
   </section>
 
   <section id="nuestra-musica" class="section">
@@ -714,7 +714,7 @@
     const pasada = f < hoy;
     const esSig = !pasada && c.estado !== "agotada" && !siguiente;
     if (esSig) siguiente = { ...c, d, m, dow: f.getDay() };
-    const texto = encodeURIComponent(`Hola Pino, vengo de la página del Altar. Quiero reservar para la ceremonia de ${c.lugar} del ${d} de ${MESES_L[m-1]} 🙏`);
+    const texto = encodeURIComponent(`Hola Pino, vengo de la página del Altar. Quiero informes y reservar para la ceremonia de ${c.lugar} del ${d} de ${MESES_L[m-1]} 🙏`);
     const div = document.createElement("div");
     div.className = "fecha" + (pasada ? " pasada" : "") + (esSig ? " siguiente" : "");
     div.innerHTML = `
@@ -723,7 +723,7 @@
         <div class="lugar">${c.lugar}</div>
         ${c.nota ? `<div class="nota">${c.nota}</div>` : ""}
         <span class="estado ${pasada ? "agotada" : c.estado}">${pasada ? "Realizada" : ETQ[c.estado]}</span>
-        ${!pasada && c.estado !== "agotada" ? `<a class="apartar" href="https://wa.me/${WA}?text=${texto}" target="_blank" rel="noopener">Apartar →</a>` : ""}
+        ${!pasada && c.estado !== "agotada" ? `<a class="apartar" href="https://wa.me/${WA}?text=${texto}" target="_blank" rel="noopener">Informes y reservación →</a>` : ""}
         ${c.cartel && !pasada ? `<img class="cartel-pop" src="${c.cartel}" alt="Cartel ${c.lugar}" loading="lazy">` : ""}
         ${c.cartel && !pasada ? `<a class="apartar ver-cartel" href="${c.cartel}" data-lightbox>Ver cartel</a>` : ""}
       </div>`;
