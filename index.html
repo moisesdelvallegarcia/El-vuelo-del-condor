@@ -732,7 +732,7 @@
     const pasada = f < hoy;
     const esSig = !pasada && c.estado !== "agotada" && !siguiente;
     if (esSig) siguiente = { ...c, d, m, dow: f.getDay() };
-    const texto = encodeURIComponent(`Hola Pino, vengo de la página del Altar. Quiero informes y reservar para la ceremonia de ${c.lugar} del ${d} de ${MESES_L[m-1]} 🙏`);
+    const texto = encodeURIComponent(lang === "en" ? `Hi Pino, I come from the Altar's website. I'd like information in English and to book the ceremony in ${c.lugar} on ${T.en.mesesL[m-1]} ${d} 🙏` : `Hola Pino, vengo de la página del Altar. Quiero informes y reservar para la ceremonia de ${c.lugar} del ${d} de ${MESES_L[m-1]} 🙏`);
     const div = document.createElement("div");
     div.className = "fecha" + (pasada ? " pasada" : "") + (esSig ? " siguiente" : "");
     div.innerHTML = `
@@ -785,6 +785,15 @@
       const en = EN[norm(el.dataset.esHtml)];
       if (en !== undefined) el.innerHTML = lang === "en" ? en : el.dataset.esHtml;
     });
+    // En inglés, los botones de WhatsApp mandan el mensaje en inglés para que el informe se conteste en ese idioma
+    document.querySelectorAll('a[href*="wa.me/"]').forEach(a => {
+      if (a.closest("#cal")) return;
+      if (a.dataset.esHref === undefined) a.dataset.esHref = a.getAttribute("href");
+      const informes = a.dataset.esHref.includes("pedir%20informes");
+      const msg = informes ? "Hi Pino, I come from the Altar's website. I'd like information in English about the ceremonies 🙏"
+                           : "Hi Pino, I come from the Altar's website. Please send me the information in English. I'd like to book my place for the ceremony in ";
+      a.setAttribute("href", lang === "en" ? "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg) : a.dataset.esHref);
+    });
     document.querySelectorAll(".toggle-more").forEach(btn => {
       const open = btn.closest(".collapsible").classList.contains("expanded");
       btn.textContent = open ? T[lang].menos : T[lang].mas;
@@ -823,8 +832,8 @@
   document.addEventListener("click",function(ev){
     var a=ev.target.closest&&ev.target.closest("a[href*=\"wa.me\"]");if(!a)return;
     var t="";try{t=decodeURIComponent((a.href.split("text=")[1]||""));}catch(e){}
-    var m=t.match(/ceremonia de (.+?) del (\d+ de \S+)/);
-    manda({tipo:"clic",detalle:(m?m[1]+" "+m[2]:"general")+" · "+(a.textContent||"").trim().slice(0,30)});
+    var m=t.match(/ceremonia de (.+?) del (\d+ de \S+)/)||t.match(/ceremony in (.+?) on (\S+ \d+)/);
+    manda({tipo:"clic",detalle:(/^Hi Pino/.test(t)?"EN ":"")+(m?m[1]+" "+m[2]:"general")+" · "+(a.textContent||"").trim().slice(0,30)});
   },true);
 })();
 </script>
