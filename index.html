@@ -203,6 +203,10 @@
     #lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(10,8,6,.94); display: none; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; }
     #lightbox.on { display: flex; }
     #lightbox img { max-width: 100%; max-height: 100%; border-radius: 12px; }
+    #lightbox.cartel { flex-direction: column; gap: 14px; }
+    #lightbox.cartel img { max-height: calc(100% - 66px); }
+    #compartir { font: inherit; font-weight: 700; color: #14100c; background: linear-gradient(135deg, var(--garra), var(--oro) 55%, var(--ambar)); border: 0; border-radius: 999px; padding: 13px 26px; cursor: pointer; flex: none; }
+    #compartir[hidden] { display: none; }
     .fecha { position: relative; transition: transform .25s ease, border-color .25s ease; }
     .cartel-pop { display: none; }
     @media (hover: hover) and (min-width: 700px) {
@@ -685,7 +689,7 @@
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
 </a>
 
-<div id="lightbox"><img alt=""></div>
+<div id="lightbox"><img alt=""><button id="compartir" type="button" hidden>Compartir cartel</button></div>
 <script>
   // ===== Calendario: edita solo esta lista =====
   // estado: "ok" (disponible), "pocos" (pocos lugares), "agotada"
@@ -712,11 +716,13 @@
   let lang = "es";
   try { lang = localStorage.getItem("lang") || "es"; } catch (e) {}
   const T = {
-    es: { dias: DIAS, diasL: DIAS_L, meses: MESES, mesesL: MESES_L, etq: ETQ, realizada: "Realizada", reservar: "Informes y reservación →", cartel: "Ver cartel",
+    es: { dias: DIAS, diasL: DIAS_L, meses: MESES, mesesL: MESES_L, etq: ETQ, realizada: "Realizada", reservar: "Informes y reservación →", cartel: "Ver cartel", compartir: "Compartir cartel",
+          invita: (l, d, m) => `🌿 Ceremonia de Ayahuasca en ${l}, ${d} de ${MESES_L[m-1]}, 8:00 pm. Altar El Vuelo del Cóndor y el Águila. Informes y reservación:`,
           fecha: (s) => `${DIAS_L[s.dow]} ${s.d} de ${MESES_L[s.m-1]} · 8:00 pm`, mas: "Ver más", menos: "Ver menos" },
     en: { dias: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], meses: ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],
           mesesL: ["January","February","March","April","May","June","July","August","September","October","November","December"],
-          etq: { ok: "Spots available", pocos: "Few spots left", agotada: "Sold out" }, realizada: "Held", reservar: "Information and booking →", cartel: "See poster",
+          etq: { ok: "Spots available", pocos: "Few spots left", agotada: "Sold out" }, realizada: "Held", reservar: "Information and booking →", cartel: "See poster", compartir: "Share poster",
+          invita: (l, d, m) => `🌿 Ayahuasca Ceremony in ${l}, ${T.en.mesesL[m-1]} ${d}, 8:00 pm. Altar El Vuelo del Cóndor y el Águila. Information and booking:`,
           fecha: (s) => `${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][s.dow]}, ${T.en.mesesL[s.m-1]} ${s.d} · 8:00 pm`, mas: "See more", menos: "See less" }
   };
   const NOTAS_EN = { "Ceremonia de Solsticio": "Solstice Ceremony" };
@@ -743,7 +749,7 @@
         <span class="estado ${pasada ? "agotada" : c.estado}">${pasada ? t.realizada : t.etq[c.estado]}</span>
         ${!pasada && c.estado !== "agotada" ? `<a class="apartar" href="https://wa.me/${WA}?text=${texto}" target="_blank" rel="noopener">${t.reservar}</a>` : ""}
         ${c.cartel && !pasada ? `<img class="cartel-pop" src="${c.cartel}" alt="Cartel ${c.lugar}" loading="lazy">` : ""}
-        ${c.cartel && !pasada ? `<a class="apartar ver-cartel" href="${c.cartel}" data-lightbox>${t.cartel}</a>` : ""}
+        ${c.cartel && !pasada ? `<a class="apartar ver-cartel" href="${c.cartel}" data-lightbox data-compartir="${encodeURIComponent(t.invita(c.lugar, d, m))}">${t.cartel}</a>` : ""}
       </div>`;
     cal.appendChild(div);
   });
@@ -757,9 +763,34 @@
 
   // ===== Ver fotos en grande =====
   const lb = document.getElementById("lightbox");
+  const btnComp = document.getElementById("compartir");
+  let compartirTexto = "", compartirFoto = null;
+  // Solo los carteles se comparten; las fotos de la tribu no llevan botón
+  function prepararCompartir(a) {
+    const es = !!(a && a.dataset.compartir);
+    lb.classList.toggle("cartel", es); btnComp.hidden = !es; compartirFoto = null;
+    if (!es) return;
+    btnComp.textContent = T[lang].compartir;
+    const texto = decodeURIComponent(a.dataset.compartir) + " https://altarelvuelodelcondoryelaguila.com/?utm_source=cartel#calendario";
+    compartirTexto = texto;
+    const ruta = a.getAttribute("href");
+    fetch(ruta).then(r => r.ok ? r.blob() : null).then(b => {
+      if (b && compartirTexto === texto) compartirFoto = new File([b], ruta.split("/").pop(), { type: b.type || "image/jpeg" });
+    }).catch(() => {});
+  }
+  btnComp.addEventListener("click", async e => {
+    e.stopPropagation();
+    const conFoto = compartirFoto && { files: [compartirFoto], text: compartirTexto };
+    try {
+      if (conFoto && navigator.canShare && navigator.canShare(conFoto)) return await navigator.share(conFoto);
+      if (navigator.share) return await navigator.share({ text: compartirTexto });
+    } catch (err) { if (err.name === "AbortError") return; }
+    // Navegador sin menú de compartir (casi siempre computadora): WhatsApp con el texto y el enlace
+    window.open("https://wa.me/?text=" + encodeURIComponent(compartirTexto), "_blank", "noopener");
+  });
   document.addEventListener("click", e => {
     const a = e.target.closest("[data-lightbox]"); const img = e.target.closest(".galeria img, .foto-pino");
-    if (a || img) { e.preventDefault(); lb.querySelector("img").src = a ? a.getAttribute("href") : img.src; lb.classList.add("on"); if (location.hash !== "#foto") history.pushState({ lb: 1 }, "", "#foto"); }
+    if (a || img) { e.preventDefault(); lb.querySelector("img").src = a ? a.getAttribute("href") : img.src; prepararCompartir(a); lb.classList.add("on"); if (location.hash !== "#foto") history.pushState({ lb: 1 }, "", "#foto"); }
     else if (e.target.closest("#lightbox")) { if (location.hash === "#foto") history.back(); else lb.classList.remove("on"); }
   });
   // "Atrás" del celular o del navegador cierra la foto en vez de salirse de la página
