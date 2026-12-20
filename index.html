@@ -298,96 +298,6 @@
    ]
   },
   {
-   "@type": "Event",
-   "name": "Ceremonia de Ayahuasca en Salamanca · Altar El Vuelo del Cóndor y el Águila",
-   "startDate": "2026-12-05T20:00-06:00",
-   "endDate": "2026-12-06T11:00-06:00",
-   "eventStatus": "https://schema.org/EventScheduled",
-   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-   "location": {
-    "@type": "Place",
-    "name": "Salamanca",
-    "address": {
-     "@type": "PostalAddress",
-     "addressLocality": "Salamanca",
-     "addressRegion": "Guanajuato",
-     "addressCountry": "MX"
-    }
-   },
-   "image": "https://altarelvuelodelcondoryelaguila.com/img/carteles/salamanca-5-dic.jpg",
-   "description": "Ceremonia de introspección con Abuelita Ayahuasca, limpia con mapacho, rapé, música medicina en vivo, guía, contención y cacao en círculo de palabra.",
-   "organizer": {
-    "@id": "https://altarelvuelodelcondoryelaguila.com/#altar"
-   },
-   "offers": {
-    "@type": "Offer",
-    "price": "1800",
-    "priceCurrency": "MXN",
-    "availability": "https://schema.org/InStock",
-    "url": "https://altarelvuelodelcondoryelaguila.com/#calendario"
-   }
-  },
-  {
-   "@type": "Event",
-   "name": "Ceremonia de Ayahuasca en Teotihuacán · Altar El Vuelo del Cóndor y el Águila",
-   "startDate": "2026-12-12T20:00-06:00",
-   "endDate": "2026-12-13T11:00-06:00",
-   "eventStatus": "https://schema.org/EventScheduled",
-   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-   "location": {
-    "@type": "Place",
-    "name": "Teotihuacán",
-    "address": {
-     "@type": "PostalAddress",
-     "addressLocality": "Teotihuacán",
-     "addressRegion": "Estado de México",
-     "addressCountry": "MX"
-    }
-   },
-   "image": "https://altarelvuelodelcondoryelaguila.com/img/carteles/teotihuacan-12-dic.jpg",
-   "description": "Ceremonia de introspección con Abuelita Ayahuasca, limpia con mapacho, rapé, música medicina en vivo, guía, contención y cacao en círculo de palabra.",
-   "organizer": {
-    "@id": "https://altarelvuelodelcondoryelaguila.com/#altar"
-   },
-   "offers": {
-    "@type": "Offer",
-    "price": "1800",
-    "priceCurrency": "MXN",
-    "availability": "https://schema.org/InStock",
-    "url": "https://altarelvuelodelcondoryelaguila.com/#calendario"
-   }
-  },
-  {
-   "@type": "Event",
-   "name": "Ceremonia de Ayahuasca en Querétaro · Altar El Vuelo del Cóndor y el Águila",
-   "startDate": "2026-12-21T20:00-06:00",
-   "endDate": "2026-12-22T11:00-06:00",
-   "eventStatus": "https://schema.org/EventScheduled",
-   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-   "location": {
-    "@type": "Place",
-    "name": "Querétaro",
-    "address": {
-     "@type": "PostalAddress",
-     "addressLocality": "Querétaro",
-     "addressRegion": "Querétaro",
-     "addressCountry": "MX"
-    }
-   },
-   "image": "https://altarelvuelodelcondoryelaguila.com/img/carteles/queretaro-21-dic.jpg",
-   "description": "Ceremonia de introspección con Abuelita Ayahuasca, limpia con mapacho, rapé, música medicina en vivo, guía, contención y cacao en círculo de palabra.",
-   "organizer": {
-    "@id": "https://altarelvuelodelcondoryelaguila.com/#altar"
-   },
-   "offers": {
-    "@type": "Offer",
-    "price": "1800",
-    "priceCurrency": "MXN",
-    "availability": "https://schema.org/InStock",
-    "url": "https://altarelvuelodelcondoryelaguila.com/#calendario"
-   }
-  },
-  {
    "@type": "FAQPage",
    "mainEntity": [
     {
@@ -442,7 +352,7 @@
   }
  ]
 }
-  </script>
+</script>
 </head>
 <body>
 
@@ -853,6 +763,31 @@
     }
   });
 
+
+
+  // ===== Datos para Google: ceremonias próximas, salen solas del calendario =====
+  (function () {
+    const REGION = { "Querétaro": "Querétaro", "Salamanca": "Guanajuato", "Celaya": "Guanajuato", "León": "Guanajuato", "Guanajuato Capital": "Guanajuato",
+      "Pachuca": "Hidalgo", "Mineral del Chico": "Hidalgo", "Morelia": "Michoacán", "Maravatío": "Michoacán", "Teotihuacán": "Estado de México", "Tepotzotlán": "Estado de México" };
+    const BASE = "https://altarelvuelodelcondoryelaguila.com/";
+    const eventos = CEREMONIAS.filter(c => new Date(c.fecha + "T23:59") >= hoy && c.estado !== "agotada").map(c => {
+      const ciudad = c.lugar.split(",")[0].trim();
+      const [y, m, d] = c.fecha.split("-").map(Number);
+      const fin = new Date(y, m - 1, d + 1), f2 = `${fin.getFullYear()}-${String(fin.getMonth() + 1).padStart(2, "0")}-${String(fin.getDate()).padStart(2, "0")}`;
+      return { "@context": "https://schema.org", "@type": "Event",
+        name: `Ceremonia de Ayahuasca en ${ciudad} · Altar El Vuelo del Cóndor y el Águila`,
+        startDate: `${c.fecha}T20:00-06:00`, endDate: `${f2}T11:00-06:00`,
+        eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        location: { "@type": "Place", name: ciudad, address: { "@type": "PostalAddress", addressLocality: ciudad, addressRegion: REGION[ciudad] || "", addressCountry: "MX" } },
+        image: c.cartel ? BASE + c.cartel.replace(/^(\.\.\/)?/, "") : BASE + "img/og-altar.jpg",
+        description: "Ceremonia de introspección con Abuelita Ayahuasca, limpia con mapacho, rapé, música medicina en vivo, guía, contención y cacao en círculo de palabra.",
+        organizer: { "@type": "Organization", name: "Altar El Vuelo del Cóndor y el Águila", url: BASE },
+        offers: {"@type": "Offer", "price": "1800", "priceCurrency": "MXN", "availability": "https://schema.org/InStock", "url": "https://altarelvuelodelcondoryelaguila.com/#calendario"} };
+    });
+    if (!eventos.length) return;
+    const el = document.createElement("script"); el.type = "application/ld+json"; el.textContent = JSON.stringify(eventos);
+    document.head.appendChild(el);
+  })();
 
   // ===== Ver fotos en grande =====
   const lb = document.getElementById("lightbox");
