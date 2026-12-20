@@ -694,7 +694,7 @@
   // ===== Calendario: edita solo esta lista =====
   // estado: "ok" (disponible), "pocos" (pocos lugares), "agotada"
   const CEREMONIAS = [
-    { fecha: "2026-12-21", lugar: "Querétaro", nota: "Ceremonia de Solsticio", estado: "pocos", cartel: "img/carteles/queretaro-21-dic.jpg" },
+    { fecha: "2026-12-21", lugar: "Querétaro", nota: "Ceremonia de Solsticio", estado: "agotada", cartel: "img/carteles/queretaro-21-dic.jpg" },
     { fecha: "2027-01-09", lugar: "Salamanca", estado: "ok", cartel: "img/carteles/salamanca-9-ene.jpg" },
     { fecha: "2027-01-16", lugar: "Pachuca, Hidalgo", estado: "ok", cartel: "img/carteles/pachuca-16-ene.jpg" },
     { fecha: "2027-01-23", lugar: "Morelia", estado: "ok", cartel: "img/carteles/morelia-23-ene.jpg" },
@@ -712,7 +712,7 @@
   const DIAS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
   const DIAS_L = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
   const MESES_L = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-  const ETQ = { ok: "Reservaciones disponibles", pocos: "Pocos lugares", agotada: "Agotada" };
+  const ETQ = { ok: "Reservaciones disponibles", pocos: "Pocos lugares", agotada: "Reservaciones agotadas" };
   let lang = "es";
   try { lang = localStorage.getItem("lang") || "es"; } catch (e) {}
   const T = {
@@ -721,7 +721,7 @@
           fecha: (s) => `${DIAS_L[s.dow]} ${s.d} de ${MESES_L[s.m-1]} · 8:00 pm`, mas: "Ver más", menos: "Ver menos" },
     en: { dias: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], meses: ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],
           mesesL: ["January","February","March","April","May","June","July","August","September","October","November","December"],
-          etq: { ok: "Spots available", pocos: "Few spots left", agotada: "Sold out" }, realizada: "Held", reservar: "Information and booking →", cartel: "See poster", compartir: "Share poster",
+          etq: { ok: "Spots available", pocos: "Few spots left", agotada: "Fully booked" }, realizada: "Held", reservar: "Information and booking →", cartel: "See poster", compartir: "Share poster",
           invita: (l, d, m) => `🌿 Ayahuasca Ceremony in ${l}, ${T.en.mesesL[m-1]} ${d}, 8:00 pm. Altar El Vuelo del Cóndor y el Águila. Information and booking with Pino on WhatsApp: +52 446 397 9802`,
           fecha: (s) => `${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][s.dow]}, ${T.en.mesesL[s.m-1]} ${s.d} · 8:00 pm`, mas: "See more", menos: "See less" }
   };
