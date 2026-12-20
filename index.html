@@ -717,12 +717,12 @@
   try { lang = localStorage.getItem("lang") || "es"; } catch (e) {}
   const T = {
     es: { dias: DIAS, diasL: DIAS_L, meses: MESES, mesesL: MESES_L, etq: ETQ, realizada: "Realizada", reservar: "Informes y reservación →", cartel: "Ver cartel", compartir: "Compartir cartel",
-          invita: (l, d, m) => `🌿 Ceremonia de Ayahuasca en ${l}, ${d} de ${MESES_L[m-1]}, 8:00 pm. Altar El Vuelo del Cóndor y el Águila. Informes y reservación:`,
+          invita: (l, d, m) => `🌿 Ceremonia de Ayahuasca en ${l}, ${d} de ${MESES_L[m-1]}, 8:00 pm. Altar El Vuelo del Cóndor y el Águila. Informes y reservación con Pino por WhatsApp: +52 446 397 9802`,
           fecha: (s) => `${DIAS_L[s.dow]} ${s.d} de ${MESES_L[s.m-1]} · 8:00 pm`, mas: "Ver más", menos: "Ver menos" },
     en: { dias: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], meses: ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],
           mesesL: ["January","February","March","April","May","June","July","August","September","October","November","December"],
           etq: { ok: "Spots available", pocos: "Few spots left", agotada: "Sold out" }, realizada: "Held", reservar: "Information and booking →", cartel: "See poster", compartir: "Share poster",
-          invita: (l, d, m) => `🌿 Ayahuasca Ceremony in ${l}, ${T.en.mesesL[m-1]} ${d}, 8:00 pm. Altar El Vuelo del Cóndor y el Águila. Information and booking:`,
+          invita: (l, d, m) => `🌿 Ayahuasca Ceremony in ${l}, ${T.en.mesesL[m-1]} ${d}, 8:00 pm. Altar El Vuelo del Cóndor y el Águila. Information and booking with Pino on WhatsApp: +52 446 397 9802`,
           fecha: (s) => `${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][s.dow]}, ${T.en.mesesL[s.m-1]} ${s.d} · 8:00 pm`, mas: "See more", menos: "See less" }
   };
   const NOTAS_EN = { "Ceremonia de Solsticio": "Solstice Ceremony" };
@@ -771,7 +771,7 @@
     lb.classList.toggle("cartel", es); btnComp.hidden = !es; compartirFoto = null;
     if (!es) return;
     btnComp.textContent = T[lang].compartir;
-    const texto = decodeURIComponent(a.dataset.compartir) + " https://altarelvuelodelcondoryelaguila.com/?utm_source=cartel#calendario";
+    const texto = decodeURIComponent(a.dataset.compartir) + "\n\n" + (lang === "en" ? "Website: " : "Página: ") + "https://altarelvuelodelcondoryelaguila.com/?utm_source=cartel#calendario";
     compartirTexto = texto;
     const ruta = a.getAttribute("href");
     fetch(ruta).then(r => r.ok ? r.blob() : null).then(b => {
