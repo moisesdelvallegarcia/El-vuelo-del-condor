@@ -135,6 +135,19 @@
     }
     nav.menu a:hover { color: var(--garra); border-color: var(--linea); }
 
+    /* ---------- Nuevo año (enero-febrero 2027) ---------- */
+    .aviso-ano { display:block; max-width:560px; margin:22px auto 0; padding:14px 18px; border-radius:16px; text-decoration:none;
+      border:1px solid rgba(212,162,76,.45); background:rgba(212,162,76,.08); color:var(--collar); font-family:'Cormorant Garamond',serif;
+      font-size:1.25rem; line-height:1.3; transition:background .2s ease; }
+    .aviso-ano:hover { background:rgba(212,162,76,.16); }
+    .aviso-ano small { display:block; font-family:inherit; color:var(--oro); letter-spacing:.2em; text-transform:uppercase; font-size:.7rem; margin-bottom:4px; }
+    #nuevo-ano { scroll-margin-top: 64px; }
+    #nuevo-ano .cartel-ano { display:block; width:100%; max-width:420px; margin:0 auto 22px; border-radius:16px; border:1px solid var(--linea); cursor:zoom-in; }
+    #nuevo-ano .firma { color:var(--garra); font-family:'Cormorant Garamond',serif; font-size:1.2rem; }
+    .acciones-ano { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin:18px 0 6px; }
+    .btn-compartir { display:inline-flex; align-items:center; gap:10px; border:0; cursor:pointer; font:inherit; font-weight:600; }
+    .btn-compartir svg { width:20px; height:20px; flex:none; }
+
     /* ---------- Secciones ---------- */
     .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
     .section { padding: 56px 0 8px; }
@@ -371,6 +384,7 @@
     <a class="btn" id="btn-reservar" href="https://wa.me/5214463979802?text=Hola%20Pino%2C%20vengo%20de%20la%20p%C3%A1gina%20del%20Altar.%20Quiero%20pedir%20informes%20sobre%20las%20ceremonias%20%F0%9F%99%8F" target="_blank" rel="noopener">Pide informes</a>
     <a class="btn btn-sec" href="#calendario">Ver calendario</a>
   </div>
+  <a class="aviso-ano solo-ene-feb" href="#nuevo-ano"><small>Para este 2027</small>¿De qué sirve estrenar un año si seguimos repitiendo la misma historia?</a>
 </header>
 
 <nav class="menu">
@@ -389,6 +403,37 @@
 </nav>
 
 <main class="container">
+
+  <section id="nuevo-ano" class="section collapsible solo-ene-feb">
+    <h2>¿De qué sirve estrenar un año si seguimos repitiendo la misma historia?</h2>
+    <div class="pluma-div"></div>
+    <img class="cartel-ano" src="img/carteles/yo-soy-2027.jpg" alt="Cartel: Yo Soy, Ceremonia Espiritual con la Abuelita, un encuentro contigo mismo. Altar El Vuelo del Cóndor y el Águila" data-ver loading="lazy">
+    <div class="preview">
+      <p>¿Cuántos años llevas celebrando las fiestas decembrinas con la ilusión de cerrar un ciclo y comenzar uno completamente nuevo?</p>
+      <p>¿Cuántas veces has comido las doce uvas, pedido tus deseos y decretado que ahora sí será tu año?</p>
+      <p>¿Cuántas veces has pagado el gimnasio en enero y en febrero has dejado de asistir?</p>
+    </div>
+    <div class="extra-content">
+      <p>¿Cuántas veces te has propuesto dejar de beber alcohol, cambiar tus hábitos, mejorar tus relaciones, superar tus miedos o dejar de repetir conductas que sabes que te hacen daño?</p>
+      <p>¿Y qué ha sucedido?</p>
+      <p>Cambia el calendario, pero seguimos operando desde los mismos programas mentales, las mismas heridas emocionales, las mismas creencias limitantes y los mismos patrones de conducta.</p>
+      <p>No podemos esperar resultados diferentes si continuamos alimentando las estructuras internas que nos llevan a repetir nuestra propia historia.</p>
+      <p>Un nuevo año no necesariamente representa una nueva Vida. Una nueva manera de vivir requiere una transformación interior.</p>
+      <p>Si verdaderamente deseas desinstalar viejos programas de tu subconsciente y actualizar tu propio «software», necesitas comenzar por reconocer aquello que dirige tus pensamientos, tus emociones y tus decisiones.</p>
+      <p>Existen Medicinas Ancestrales que, dentro de un contexto ceremonial y con el acompañamiento adecuado, pueden favorecer la introspección, el reconocimiento de nuestras heridas emocionales y la apertura de nuevas perspectivas sobre nuestra existencia.</p>
+      <p>Medicina para el encuentro contigo mismo, para la autoobservación, para el despertar de la Conciencia y para emprender un profundo Trabajo Interior.</p>
+      <p>No se trata de magia ni de soluciones instantáneas. Se trata de reconocerte, asumir la responsabilidad de tu existencia y desarrollar la voluntad necesaria para transformar tu manera de vivir.</p>
+      <p>En el Altar El Vuelo del Cóndor y el Águila compartimos Ceremonias Espirituales con la Abuelita de la selva peruana, dentro de un Camino de Amor, Conciencia y Presencia, con preparación, acompañamiento y valoración previa de cada participante.</p>
+      <p>Te invitamos a conocer nuestro Camino, nuestra filosofía y nuestra manera de comprender el Trabajo Interior.</p>
+      <p>Que este 2027 no sea simplemente otro año en tu Vida, sino el año en que comiences a construir una manera diferente de vivirla.</p>
+      <p class="firma">Ahó.<br>Altar El Vuelo del Cóndor y el Águila.</p>
+    </div>
+    <button class="toggle-more">Ver más</button>
+    <div class="acciones-ano">
+      <button class="btn btn-compartir" id="compartir-ano" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l7 7-7 7"/><path d="M21 12H9a6 6 0 0 0-6 6v1"/></svg>Compártelo con alguien</button>
+      <a class="btn btn-sec" href="#calendario">Ver fechas</a>
+    </div>
+  </section>
 
   <section id="sobre-nosotros" class="section collapsible">
     <h2>Sobre nosotros y nuestra Medicina</h2>
@@ -899,6 +944,38 @@
       btn.textContent = open ? T[lang].menos : T[lang].mas;
     });
   });
+
+  // ===== Nuevo año: visible del 1-ene al 28-feb-2027 (hasta el 1-mar se quita solo) =====
+  (function () {
+    const fin = new Date("2027-03-01T00:00:00-06:00");
+    const params = new URLSearchParams(location.search);
+    if (new Date() >= fin && !params.has("ver-ano")) {
+      document.querySelectorAll(".solo-ene-feb").forEach(el => el.remove());
+      return;
+    }
+    const sec = document.getElementById("nuevo-ano");
+    const abrir = () => { sec.classList.add("expanded"); const b = sec.querySelector(".toggle-more"); if (b) b.textContent = T[lang].menos; };
+    if (location.hash === "#nuevo-ano") abrir();
+    document.querySelectorAll('a[href="#nuevo-ano"]').forEach(a => a.addEventListener("click", abrir));
+    const URL_ANO = "https://altarelvuelodelcondoryelaguila.com/?utm_source=compartir_ano#nuevo-ano";
+    const TEXTO = "¿De qué sirve estrenar un año si seguimos repitiendo la misma historia?\n\n¿Cuántas veces has pagado el gimnasio en enero y en febrero has dejado de asistir? Cambia el calendario, pero seguimos repitiendo los mismos patrones.\n\nLéelo completo aquí: " + URL_ANO;
+    let foto = null;
+    fetch("img/carteles/yo-soy-2027.jpg").then(r => r.ok ? r.blob() : null)
+      .then(b => { if (b) foto = new File([b], "altar-2027.jpg", { type: b.type || "image/jpeg" }); }).catch(() => {});
+    document.getElementById("compartir-ano").addEventListener("click", async () => {
+      const conFoto = foto && { files: [foto], text: TEXTO };
+      try {
+        if (conFoto && navigator.canShare && navigator.canShare(conFoto)) return await navigator.share(conFoto);
+        if (navigator.share) return await navigator.share({ text: TEXTO });
+      } catch (err) { if (err.name === "AbortError") return; }
+      window.open("https://wa.me/?text=" + encodeURIComponent(TEXTO), "_blank", "noopener");
+    });
+    sec.querySelector("[data-ver]").addEventListener("click", () => {
+      document.querySelector("#lightbox img").src = "img/carteles/yo-soy-2027.jpg";
+      document.getElementById("lightbox").classList.add("on");
+      if (location.hash !== "#foto") history.pushState({ lb: 1 }, "", "#foto");
+    });
+  })();
 </script>
 <script>
 // Contador propio (base "altar" en Cloudflare D1): visitas y clics en WhatsApp. Sin cookies ni IP.
