@@ -708,13 +708,13 @@
     { fecha: "2027-01-16", lugar: "Pachuca, Hidalgo", estado: "ok", cartel: "img/carteles/pachuca-16-ene.jpg" },
     { fecha: "2027-01-23", lugar: "Morelia", estado: "ok", cartel: "img/carteles/morelia-23-ene.jpg" },
     { fecha: "2027-01-30", lugar: "Querétaro", estado: "ok" },
-    { fecha: "2027-02-06", lugar: "Celaya", estado: "ok" },
-    { fecha: "2027-02-13", lugar: "Mineral del Chico", estado: "ok" },
-    { fecha: "2027-02-20", lugar: "León, Gto.", estado: "ok" },
-    { fecha: "2027-02-27", lugar: "Guanajuato Capital", estado: "ok" },
-    { fecha: "2027-03-06", lugar: "Maravatío", estado: "ok" },
-    { fecha: "2027-03-13", lugar: "Teotihuacán", estado: "ok" },
-    { fecha: "2027-03-27", lugar: "Tepotzotlán", estado: "ok" }
+    { fecha: "2027-02-06", lugar: "Celaya", estado: "ok", cartel: "img/carteles/celaya-6-feb.jpg" },
+    { fecha: "2027-02-13", lugar: "Mineral del Chico", estado: "ok", cartel: "img/carteles/mineral-del-chico-13-feb.jpg" },
+    { fecha: "2027-02-20", lugar: "León, Gto.", estado: "ok", cartel: "img/carteles/leon-20-feb.jpg" },
+    { fecha: "2027-02-27", lugar: "Jilotepec, Edomex", estado: "ok", cartel: "img/carteles/jilotepec-27-feb.jpg" },
+    { fecha: "2027-03-06", lugar: "Maravatío", estado: "ok", cartel: "img/carteles/maravatio-6-mar.jpg" },
+    { fecha: "2027-03-13", lugar: "Teotihuacán", estado: "ok", cartel: "img/carteles/teotihuacan-13-mar.jpg" },
+    { fecha: "2027-03-27", lugar: "Tepotzotlán", estado: "ok", cartel: "img/carteles/tepotzotlan-27-mar.jpg" }
   ];
   const WA = "5214463979802";
   const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
@@ -815,7 +815,7 @@
   // ===== Datos para Google: ceremonias próximas, salen solas del calendario =====
   (function () {
     const REGION = { "Querétaro": "Querétaro", "Salamanca": "Guanajuato", "Celaya": "Guanajuato", "León": "Guanajuato", "Guanajuato Capital": "Guanajuato",
-      "Pachuca": "Hidalgo", "Mineral del Chico": "Hidalgo", "Morelia": "Michoacán", "Maravatío": "Michoacán", "Teotihuacán": "Estado de México", "Tepotzotlán": "Estado de México" };
+      "Pachuca": "Hidalgo", "Mineral del Chico": "Hidalgo", "Morelia": "Michoacán", "Maravatío": "Michoacán", "Teotihuacán": "Estado de México", "Tepotzotlán": "Estado de México", "Jilotepec": "Estado de México" };
     const BASE = "https://altarelvuelodelcondoryelaguila.com/";
     const eventos = CEREMONIAS.filter(c => new Date(c.fecha + "T23:59") >= hoy && c.estado !== "agotada").map(c => {
       const ciudad = c.lugar.split(",")[0].trim();
