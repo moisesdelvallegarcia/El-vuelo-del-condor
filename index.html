@@ -233,11 +233,12 @@
     .galeria img { cursor: zoom-in; }
     .ver-cartel { color: var(--plata) !important; }
     .panel-comp { position: fixed; inset: 0; z-index: 200; background: rgba(10,8,6,.85); display: flex; align-items: flex-end; justify-content: center; }
-    .panel-comp[hidden] { display: none; }
+    .panel-comp[hidden], .panel-comp [hidden] { display: none !important; }
     .panel-comp .caja { width: 100%; max-width: 460px; background: var(--noche); border: 1px solid var(--linea); border-radius: 20px 20px 0 0; padding: 20px 18px 26px; display: grid; gap: 10px; }
     .panel-comp p { margin: 0 0 4px; color: var(--collar); text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; }
     .panel-comp .btn { text-align: center; font: inherit; font-weight: 600; cursor: pointer; }
     .panel-comp .btn-sec { border: 1px solid rgba(244,239,230,.35); }
+    .panel-comp .nota-app { font-family: inherit; font-size: .85rem; color: var(--plata); margin: 2px 0 0; }
     .panel-comp .cerrar { background: none; border: 0; color: var(--plata); font: inherit; padding: 8px; cursor: pointer; }
     #lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(10,8,6,.94); display: none; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; }
     #lightbox.on { display: flex; }
@@ -705,7 +706,7 @@
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
 </a>
 
-<div class="panel-comp" id="panel-comp" hidden><div class="caja"><p>Compartir</p><a class="btn" id="pc-wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-sec" id="pc-fb" target="_blank" rel="noopener">Facebook</a><button class="btn btn-sec" id="pc-copiar" type="button">Copiar link</button><button class="cerrar" id="pc-cerrar" type="button">Cerrar</button></div></div>
+<div class="panel-comp" id="panel-comp" hidden><div class="caja"><p>Compartir</p><a class="btn" id="pc-wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-sec" id="pc-fb" target="_blank" rel="noopener">Facebook</a><a class="btn btn-sec" id="pc-img" hidden>Guardar cartel</a><button class="btn btn-sec" id="pc-copiar" type="button">Copiar link</button><p class="nota-app" id="pc-nota" hidden>Para compartir en Facebook, copia el link y pégalo en tu publicación.</p><button class="cerrar" id="pc-cerrar" type="button">Cerrar</button></div></div>
 <div id="lightbox"><button class="lb-flecha lb-ant" type="button" aria-label="Anterior" hidden>‹</button><img alt=""><button id="compartir" type="button" hidden>Compartir cartel</button><button class="lb-flecha lb-sig" type="button" aria-label="Siguiente" hidden>›</button><p class="lb-cuenta" hidden></p></div>
 <script>
   // ===== Calendario: edita solo esta lista =====
@@ -847,7 +848,12 @@
   // ===== Ver fotos en grande =====
   const lb = document.getElementById("lightbox");
   const btnComp = document.getElementById("compartir");
-  let compartirTexto = "", compartirFoto = null;
+  let compartirTexto = "", compartirFoto = null, compartirFotoP = null, compartirRuta = "";
+  // Descarga el cartel como archivo para compartir la IMAGEN (no solo el texto)
+  function cargarFoto(ruta) {
+    return fetch(ruta).then(r => r.ok ? r.blob() : null)
+      .then(b => b ? new File([b], ruta.split("/").pop(), { type: b.type || "image/jpeg" }) : null).catch(() => null);
+  }
   // Solo los carteles se comparten; las fotos de la tribu no llevan botón
   function prepararCompartir(a) {
     const es = !!(a && a.dataset.compartir);
@@ -856,19 +862,24 @@
     btnComp.textContent = T[lang].compartir;
     const texto = decodeURIComponent(a.dataset.compartir) + "\n\n" + (lang === "en" ? "Website: " : "Página: ") + "https://altarelvuelodelcondoryelaguila.com/?utm_source=cartel#calendario";
     compartirTexto = texto;
-    const ruta = a.getAttribute("href");
-    fetch(ruta).then(r => r.ok ? r.blob() : null).then(b => {
-      if (b && compartirTexto === texto) compartirFoto = new File([b], ruta.split("/").pop(), { type: b.type || "image/jpeg" });
-    }).catch(() => {});
+    const ruta = a.getAttribute("href"); compartirRuta = ruta;
+    compartirFotoP = cargarFoto(ruta);
+    compartirFotoP.then(f => { if (f && compartirTexto === texto) compartirFoto = f; });
   }
   // ===== Compartir: menú del cel o, si no hay (Facebook/Instagram por dentro, computadora), panel propio =====
   const EN_APP = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger/i.test(navigator.userAgent);
   const panel = document.getElementById("panel-comp");
-  function panelCompartir(texto) {
+  function panelCompartir(texto, ruta) {
+    const img = document.getElementById("pc-img");
+    if (ruta) { img.href = ruta; img.setAttribute("download", ruta.split("/").pop()); img.hidden = false; } else img.hidden = true;
     const url = (texto.match(/https:\/\/\S+/g) || ["https://altarelvuelodelcondoryelaguila.com/"]).pop();
-    document.getElementById("pc-wa").href = "https://wa.me/?text=" + encodeURIComponent(texto);
-    document.getElementById("pc-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+    const wa = document.getElementById("pc-wa"), fb = document.getElementById("pc-fb");
+    // Dentro de la app de Facebook/Instagram los links salen por lm.facebook.com y se quedan en blanco:
+    // ahí WhatsApp abre directo la app y el botón de Facebook se oculta (ya están en Facebook).
+    if (EN_APP) { wa.href = "whatsapp://send?text=" + encodeURIComponent(texto); wa.removeAttribute("target"); fb.hidden = true; }
+    else { wa.href = "https://wa.me/?text=" + encodeURIComponent(texto); fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url); fb.hidden = false; }
     const cp = document.getElementById("pc-copiar"); cp.textContent = "Copiar link"; cp.dataset.url = url;
+    document.getElementById("pc-nota").hidden = !EN_APP;
     panel.hidden = false;
   }
   panel.addEventListener("click", e => { e.stopPropagation(); if (e.target === panel || e.target.id === "pc-cerrar") panel.hidden = true; });
@@ -878,19 +889,21 @@
     catch (err) { const t = document.createElement("textarea"); t.value = url; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e2) {} t.remove(); }
     b.textContent = "¡Link copiado!";
   });
-  async function compartir(texto, foto) {
+  async function compartir(texto, foto, fotoP, ruta) {
     if (!EN_APP && navigator.share) {
+      // Si el cartel aún no termina de bajar (señal lenta), lo esperamos hasta 4 s
+      if (!foto && fotoP) foto = await Promise.race([fotoP, new Promise(r => setTimeout(() => r(null), 4000))]);
       const conFoto = foto && { files: [foto], text: texto };
       try {
         if (conFoto && navigator.canShare && navigator.canShare(conFoto)) return await navigator.share(conFoto);
-        return await navigator.share({ text: texto });
+        if (!ruta) return await navigator.share({ text: texto });
       } catch (err) { if (err.name === "AbortError") return; }
     }
-    panelCompartir(texto);
+    panelCompartir(texto, ruta);
   }
   btnComp.addEventListener("click", async e => {
     e.stopPropagation();
-    compartir(compartirTexto, compartirFoto);
+    compartir(compartirTexto, compartirFoto, compartirFotoP, compartirRuta);
   });
   document.addEventListener("click", e => {
     const a = e.target.closest("[data-lightbox]"); const img = e.target.closest(".galeria img, .foto-pino");
@@ -991,10 +1004,10 @@
     const URL_ANO = "https://altarelvuelodelcondoryelaguila.com/?utm_source=compartir_ano#nuevo-ano";
     const TEXTO = "¿De qué sirve estrenar un año si seguimos repitiendo la misma historia?\n\n¿Cuántas veces has pagado el gimnasio en enero y en febrero has dejado de asistir? Cambia el calendario, pero seguimos repitiendo los mismos patrones.\n\nLéelo completo aquí: " + URL_ANO;
     let foto = null;
-    fetch("img/carteles/yo-soy-2027.jpg").then(r => r.ok ? r.blob() : null)
-      .then(b => { if (b) foto = new File([b], "altar-2027.jpg", { type: b.type || "image/jpeg" }); }).catch(() => {});
+    const fotoP = cargarFoto("img/carteles/yo-soy-2027.jpg");
+    fotoP.then(f => { foto = f; });
     document.getElementById("compartir-ano").addEventListener("click", async () => {
-      compartir(TEXTO, foto);
+      compartir(TEXTO, foto, fotoP, "img/carteles/yo-soy-2027.jpg");
     });
     sec.querySelector("[data-ver]").addEventListener("click", () => {
       document.querySelector("#lightbox img").src = "img/carteles/yo-soy-2027.jpg";
