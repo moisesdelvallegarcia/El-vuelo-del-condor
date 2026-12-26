@@ -706,7 +706,7 @@
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
 </a>
 
-<div class="panel-comp" id="panel-comp" hidden><div class="caja"><p>Compartir</p><a class="btn" id="pc-wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-sec" id="pc-fb" target="_blank" rel="noopener">Facebook</a><a class="btn btn-sec" id="pc-img" hidden>Guardar cartel</a><button class="btn btn-sec" id="pc-copiar" type="button">Copiar link</button><p class="nota-app" id="pc-nota" hidden>Para compartir en Facebook, copia el link y pégalo en tu publicación.</p><button class="cerrar" id="pc-cerrar" type="button">Cerrar</button></div></div>
+<div class="panel-comp" id="panel-comp" hidden><div class="caja"><p>Compartir</p><a class="btn" id="pc-chrome" hidden>Abrir en Chrome para compartir el cartel</a><a class="btn" id="pc-wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-sec" id="pc-fb" target="_blank" rel="noopener">Facebook</a><a class="btn btn-sec" id="pc-img" hidden>Guardar cartel</a><button class="btn btn-sec" id="pc-copiar" type="button">Copiar link</button><p class="nota-app" id="pc-nota" hidden>Para compartir en Facebook, copia el link y pégalo en tu publicación.</p><button class="cerrar" id="pc-cerrar" type="button">Cerrar</button></div></div>
 <div id="lightbox"><button class="lb-flecha lb-ant" type="button" aria-label="Anterior" hidden>‹</button><img alt=""><button id="compartir" type="button" hidden>Compartir cartel</button><button class="lb-flecha lb-sig" type="button" aria-label="Siguiente" hidden>›</button><p class="lb-cuenta" hidden></p></div>
 <script>
   // ===== Calendario: edita solo esta lista =====
@@ -860,7 +860,8 @@
     lb.classList.toggle("cartel", es); btnComp.hidden = !es; compartirFoto = null;
     if (!es) return;
     btnComp.textContent = T[lang].compartir;
-    const texto = decodeURIComponent(a.dataset.compartir) + "\n\n" + (lang === "en" ? "Website: " : "Página: ") + "https://altarelvuelodelcondoryelaguila.com/?utm_source=cartel#calendario";
+    // Pino: que se comparta el cartel con el link de la página, sin el texto largo
+    const texto = "https://altarelvuelodelcondoryelaguila.com/?utm_source=cartel#calendario";
     compartirTexto = texto;
     const ruta = a.getAttribute("href"); compartirRuta = ruta;
     compartirFotoP = cargarFoto(ruta);
@@ -880,6 +881,14 @@
     else { wa.href = "https://wa.me/?text=" + encodeURIComponent(texto); fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url); fb.hidden = false; }
     const cp = document.getElementById("pc-copiar"); cp.textContent = "Copiar link"; cp.dataset.url = url;
     document.getElementById("pc-nota").hidden = !EN_APP;
+    // En Android, dentro de Facebook: abrir esta misma página en Chrome, donde sí se puede mandar la imagen
+    const chrome = document.getElementById("pc-chrome"), android = /Android/i.test(navigator.userAgent);
+    if (EN_APP && android && ruta) {
+      chrome.href = "intent://" + location.host + location.pathname + "?utm_source=facebook#calendario#Intent;scheme=https;package=com.android.chrome;end";
+      chrome.hidden = false;
+    } else chrome.hidden = true;
+    // Con cartel dentro de Facebook, lo principal es guardarlo; WhatsApp queda como opción secundaria
+    wa.classList.toggle("btn-sec", EN_APP && !!ruta);
     panel.hidden = false;
   }
   panel.addEventListener("click", e => { e.stopPropagation(); if (e.target === panel || e.target.id === "pc-cerrar") panel.hidden = true; });
@@ -896,6 +905,7 @@
       const conFoto = foto && { files: [foto], text: texto };
       try {
         if (conFoto && navigator.canShare && navigator.canShare(conFoto)) return await navigator.share(conFoto);
+        // Con cartel: si este cel no deja mandar la imagen, mejor el panel (Guardar cartel) que solo el link
         if (!ruta) return await navigator.share({ text: texto });
       } catch (err) { if (err.name === "AbortError") return; }
     }
